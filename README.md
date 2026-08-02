@@ -2,7 +2,11 @@
 
 一个本地、自托管、供应商无关的模型聚合网关。它不依赖 RelayTruth、中心 API、用户账户或计费系统；用户只需要提供自己的第三方模型资源和 API key。
 
+[![CI](https://github.com/zhy001xmly2020-sys/codex-aggregation-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/zhy001xmly2020-sys/codex-aggregation-lite/actions/workflows/ci.yml)
+
 当前版本：`v0.1.0`。项目许可证：MIT，详见 [LICENSE](./LICENSE)。
+
+![本地管理界面](./docs/management-ui.png)
 
 ## 当前能力
 
