@@ -2,6 +2,8 @@
 
 一个本地、自托管、供应商无关的模型聚合网关。它不依赖 RelayTruth、中心 API、用户账户或计费系统；用户只需要提供自己的第三方模型资源和 API key。
 
+当前版本：`v0.1.0`。项目许可证：MIT，详见 [LICENSE](./LICENSE)。
+
 ## 当前能力
 
 - OpenAI-compatible `/v1/chat/completions`
@@ -51,3 +53,5 @@ http://127.0.0.1:8787/v1
 当前版本是可运行的本地 MVP。正式对外部署前，还需要增加密钥管理器、反向代理 TLS、用户认证、审计保留策略、供应商健康检查、熔断、流式协议逐事件转换、工具调用和图片协议的独立适配测试。
 
 项目不会实现第三方账号自动化、验证码绕过、ChatGPT 登录旁路或凭据收集。供应商必须由使用者自行授权并通过环境变量提供 API key。
+
+贡献代码请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md)，版本变更见 [CHANGELOG.md](./CHANGELOG.md)。
