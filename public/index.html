@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Aggregation Lite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LOCAL MODEL ROUTER</p>
+          <h1>Codex Aggregation Lite</h1>
+          <p class="muted">把你自己的第三方模型资源集中到一个本地 OpenAI-compatible 入口。</p>
+        </div>
+        <div class="health" id="health">检查中...</div>
+      </header>
+
+      <section class="grid">
+        <article class="panel form-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">PROVIDER</p><h2>添加或更新资源</h2></div>
+            <button class="ghost" id="reset-form" type="button">清空</button>
+          </div>
+          <form id="provider-form">
+            <label>资源 ID<input name="id" required pattern="[a-z0-9][a-z0-9_-]{1,31}" placeholder="my-provider" /></label>
+            <label>显示名称<input name="displayName" required placeholder="我的模型供应商" /></label>
+            <label>协议<select name="protocol"><option value="openai-chat">OpenAI Chat Completions</option><option value="openai-responses">OpenAI Responses</option><option value="anthropic">Anthropic Messages</option></select></label>
+            <label>Base URL<input name="baseUrl" required placeholder="https://provider.example/v1" /></label>
+            <label>API Key 环境变量<input name="apiKeyEnv" required pattern="[A-Z][A-Z0-9_]{1,63}" placeholder="MY_PROVIDER_API_KEY" /></label>
+            <label>模型映射<small>每行：供应商模型 = 对外模型名；对外名称必须以资源 ID 开头。</small><textarea name="models" required rows="4" placeholder="gpt-5.5 = my-provider/gpt-5.5"></textarea></label>
+            <button class="primary" type="submit">保存资源</button>
+          </form>
+          <p class="form-note">密钥只从环境变量读取，不会写入 providers.json。</p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">CATALOG</p><h2>模型目录</h2></div><button class="ghost" id="refresh" type="button">刷新</button></div>
+          <div id="providers" class="provider-list"></div>
+          <div class="endpoint"><span>本地 API</span><code id="endpoint">/v1</code></div>
+        </article>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="panel-heading"><div><p class="eyebrow">OBSERVABILITY</p><h2>最近请求</h2></div></div>
+        <div id="logs" class="logs"></div>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
